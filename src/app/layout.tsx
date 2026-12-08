@@ -1,5 +1,5 @@
 import { Metadata } from "next";
-import { Rubik } from "@next/font/google";
+import { Rubik } from "next/font/google";
 import "./globals.css";
 import Header from "@/components/CommonParts/Header";
 import Footer from "@/components/CommonParts/Footer";
@@ -12,8 +12,8 @@ const rubik = Rubik({
 });
 
 export const metadata: Metadata = {
-  title: "Medical & Health Care Solutions",
-  description: " Medical & Health Care Solutions - Next.js Tailwind CSS",
+  title: "MediCare | Medical & Health Care Solutions",
+  description: "Compassionate, modern medical and health care solutions for you and your family.",
 };
 
 export default function RootLayout({

@@ -1,119 +1,112 @@
-import React from "react";
+import Link from "next/link";
+import { ArrowUp, Mail, MapPin, Phone, Send } from "lucide-react";
+import { FaFacebookF, FaInstagram, FaLinkedinIn, FaTwitter } from "react-icons/fa";
+
+const quickLinks = [
+  { name: "About Us", path: "/about" },
+  { name: "Services", path: "/services" },
+  { name: "Contact", path: "/contact" },
+  { name: "FAQ's", path: "/about" },
+];
+
+const socials = [
+  { icon: FaTwitter, label: "Twitter" },
+  { icon: FaFacebookF, label: "Facebook" },
+  { icon: FaLinkedinIn, label: "LinkedIn" },
+  { icon: FaInstagram, label: "Instagram" },
+];
 
 const Footer = () => {
   return (
-    <footer className="bg-gray-900 text-white py-20 lg:px-10  ">
-      <div className="container mx-auto px-4 grid grid-cols-1 md:grid-cols-4 gap-8">
-      
+    <footer className="bg-secondary-200 text-white/80">
+      <div className="container mx-auto grid gap-12 px-4 py-20 md:grid-cols-2 lg:grid-cols-4">
         <div>
-          <div className="flex items-center mb-4">
-        
-            <h2 className="text-xl font-bold">Medicial website</h2>
-          </div>
-          <p>5M+ Satisfied Clients</p>
-          <div className="mt-4">
-            <label className="text-sm font-semibold" htmlFor="subscribe">
-              Subscribe:
-            </label>
-            <div className="flex mt-2">
-              <input
-                type="email"
-                id="subscribe"
-                placeholder="Enter Your Email"
-                className="px-3 py-2 rounded-l-md bg-gray-800 text-gray-200 border-none outline-none"
-              />
-              <button className="px-4 py-2 bg-green-600 rounded-r-md hover:bg-green-700">
-                <i className="fas fa-paper-plane"></i>
-              </button>
-            </div>
-          </div>
-        </div>
-
-        {/* About Us Section */}
-        <div>
-          <h3 className="text-lg font-semibold mb-4">About Us</h3>
-          <p className="text-sm mb-4">
-            It is a long established fact that the read will been distracted by
-            there readable an important content.
+          <h2 className="text-2xl font-bold text-white">
+            Medi<span className="text-primaryown">Care</span>
+          </h2>
+          <p className="mt-4 text-sm leading-relaxed">
+            Trusted by 5M+ patients. Quality care with a human touch.
           </p>
-          <p className="text-sm font-semibold">Find Us On:</p>
-          <div className="flex space-x-4 mt-2">
-            <a href="#" className="text-gray-400 hover:text-white">
-              <i className="fab fa-twitter"></i>
-            </a>
-            <a href="#" className="text-gray-400 hover:text-white">
-              <i className="fab fa-facebook"></i>
-            </a>
-            <a href="#" className="text-gray-400 hover:text-white">
-              <i className="fab fa-linkedin"></i>
-            </a>
-            <a href="#" className="text-gray-400 hover:text-white">
-              <i className="fab fa-instagram"></i>
-            </a>
+          <form className="mt-6 flex overflow-hidden rounded-full bg-white/10">
+            <input
+              type="email"
+              placeholder="Your email"
+              aria-label="Email address"
+              className="w-full bg-transparent px-5 py-3 text-sm text-white placeholder:text-white/50 outline-none"
+            />
+            <button
+              type="submit"
+              aria-label="Subscribe"
+              className="grid place-items-center bg-primaryown px-5 transition hover:bg-primaryown/80"
+            >
+              <Send size={16} />
+            </button>
+          </form>
+        </div>
+
+        <div>
+          <h3 className="mb-5 text-lg font-semibold text-white">About Us</h3>
+          <p className="text-sm leading-relaxed">
+            We combine experienced medical professionals with modern technology to
+            deliver care you can rely on.
+          </p>
+          <div className="mt-6 flex gap-3">
+            {socials.map(({ icon: Icon, label }) => (
+              <a
+                key={label}
+                href="#"
+                aria-label={label}
+                className="grid h-10 w-10 place-items-center rounded-full bg-white/10 transition hover:bg-primaryown"
+              >
+                <Icon size={15} />
+              </a>
+            ))}
           </div>
         </div>
 
-        {/* Quick Links Section */}
         <div>
-          <h3 className="text-lg font-semibold mb-4">Quick Links</h3>
-          <ul className="space-y-2">
-            <li>
-              <a href="#" className="text-gray-400 hover:text-white">
-                About Us
-              </a>
-            </li>
-            <li>
-              <a href="#" className="text-gray-400 hover:text-white">
-                Contact
-              </a>
-            </li>
-            <li>
-              <a href="#" className="text-gray-400 hover:text-white">
-                Department
-              </a>
-            </li>
-            <li>
-              <a href="#" className="text-gray-400 hover:text-white">
-                Doctors
-              </a>
-            </li>
-            <li>
-              <a href="#" className="text-gray-400 hover:text-white">
-                FAQ’s
-              </a>
-            </li>
+          <h3 className="mb-5 text-lg font-semibold text-white">Quick Links</h3>
+          <ul className="space-y-3 text-sm">
+            {quickLinks.map((link) => (
+              <li key={link.name}>
+                <Link href={link.path} className="transition hover:pl-1 hover:text-secondary-100">
+                  {link.name}
+                </Link>
+              </li>
+            ))}
           </ul>
         </div>
 
-        {/* Contact Us Section */}
         <div>
-          <h3 className="text-lg font-semibold mb-4">Contact Us</h3>
-          <div className="text-sm">
-            <p className="mb-2">
-              <i className="fas fa-map-marker-alt mr-2"></i> Obere Haltenstrasse,
-              Lugaggia, Switzerland - 6953
-            </p>
-            <p className="mb-2">
-              <i className="fas fa-envelope mr-2"></i> 
-            </p>
-            <p className="mb-2">
-              <i className="fas fa-envelope mr-2"></i> S@fadsgmail.com
-            </p>
-            <p>
-              <i className="fas fa-phone mr-2"></i> +410 123 456 789
-            </p>
-          </div>
+          <h3 className="mb-5 text-lg font-semibold text-white">Contact Us</h3>
+          <ul className="space-y-4 text-sm">
+            <li className="flex gap-3">
+              <MapPin size={18} className="shrink-0 text-secondary-100" />
+              Obere Haltenstrasse, Lugaggia, Switzerland - 6953
+            </li>
+            <li className="flex gap-3">
+              <Mail size={18} className="shrink-0 text-secondary-100" />
+              info@medicare.com
+            </li>
+            <li className="flex gap-3">
+              <Phone size={18} className="shrink-0 text-secondary-100" />
+              +410 123 456 789
+            </li>
+          </ul>
         </div>
       </div>
 
-      {/* Footer Bottom */}
-      <div className="border-t border-gray-800 mt-8 pt-4 text-center">
-        <p className="text-sm text-gray-400">
-          &copy;  Sojib Das 
-        </p>
-        <a href="#" className="text-gray-400 hover:text-white mt-2 inline-block">
-          <i className="fas fa-arrow-up"></i>
-        </a>
+      <div className="border-t border-white/10">
+        <div className="container mx-auto flex items-center justify-between px-4 py-6 text-sm">
+          <p>&copy; {new Date().getFullYear()} Sojib Das. All rights reserved.</p>
+          <a
+            href="#"
+            aria-label="Back to top"
+            className="grid h-10 w-10 place-items-center rounded-full bg-primaryown text-white transition hover:-translate-y-1"
+          >
+            <ArrowUp size={18} />
+          </a>
+        </div>
       </div>
     </footer>
   );

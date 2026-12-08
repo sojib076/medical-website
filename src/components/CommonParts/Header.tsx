@@ -1,164 +1,171 @@
 "use client";
 
-import { AlignCenterHorizontal, AlignCenterIcon, Clock, Phone, X } from "lucide-react";
+import { Clock, Mail, Menu, Phone, X } from "lucide-react";
 import Link from "next/link";
+import { usePathname } from "next/navigation";
+import { useEffect, useState } from "react";
 import { BsInstagram, BsYoutube } from "react-icons/bs";
-import { FaFacebook } from "react-icons/fa";
-import { useState } from "react";
+import { FaFacebookF } from "react-icons/fa";
 
+const routes = [
+  { name: "Home", path: "/" },
+  { name: "About", path: "/about" },
+  { name: "Services", path: "/services" },
+  { name: "Contact", path: "/contact" },
+];
+
+const socials = [
+  { icon: FaFacebookF, label: "Facebook" },
+  { icon: BsYoutube, label: "YouTube" },
+  { icon: BsInstagram, label: "Instagram" },
+];
+
+const Logo = ({ light = false }: { light?: boolean }) => (
+  <Link href="/" className="flex items-center gap-2">
+    <span className="grid h-10 w-10 place-items-center rounded-xl bg-primaryown text-xl font-bold text-white">
+      +
+    </span>
+    <span className={`text-2xl font-bold tracking-tight ${light ? "text-white" : "text-secondary-200"}`}>
+      Medi<span className="text-primaryown">Care</span>
+    </span>
+  </Link>
+);
 
 const Header = () => {
-  const [isMobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const pathname = usePathname();
+  const [open, setOpen] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
 
-const [currentRoute, setCurrentRoute] = useState('Home')
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 40);
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
 
-  
+  useEffect(() => setOpen(false), [pathname]);
 
-
-  const Routes = [{
-    name: 'Home',
-    path: '/'
-  },
-  {
-    name: 'About',
-    path: '/about'
-  },{
-    name: 'Services',
-
-
-  
-    path: '/services'
-  },
-  {
-    name: 'Contact',
-    path: '/contact'
-  }
-]
+  const isActive = (path: string) => (path === "/" ? pathname === "/" : pathname.startsWith(path));
 
   return (
-    <div>
-      {/* Desktop Header */}
-      <div className="hidden md:flex justify-between px-1 bg-secondary-200 p-3 text-white text-[15px]">
-        <div className="flex justify-between items-center gap-10">
+    <header className="sticky top-0 z-50">
+      {/* Top bar */}
+      <div className="hidden bg-secondary-200 text-[14px] text-white/90 md:block">
+        <div className="container mx-auto flex items-center justify-between px-4 py-2.5">
+          <div className="flex items-center gap-6">
+            <span className="flex items-center gap-2">
+              <Clock size={15} className="text-secondary-100" />
+              Mon – Sat: 08:00am – 09:00pm
+            </span>
+            <span className="h-4 w-px bg-white/20" />
+            <span className="flex items-center gap-2">
+              <Phone size={15} className="text-secondary-100" />
+              +91 1234567890
+            </span>
+            <span className="h-4 w-px bg-white/20" />
+            <span className="flex items-center gap-2">
+              <Mail size={15} className="text-secondary-100" />
+              info@medicare.com
+            </span>
+          </div>
           <div className="flex items-center gap-2">
-            <Clock size={15} className="text-secondary-100 font-bold" />
-            <h1 className="font-medium">
-              Working Hour: 08.00am - 09.00pm
-            </h1>
-          </div>
-          |
-          <div className="flex items-center gap-2">
-            <Phone size={15} className="text-secondary-100 font-bold" />
-            <h1 className="font-medium">Call Us: +91 1234567890</h1>
-          </div>
-        </div>
-        <div className="flex justify-between items-center gap-5">
-          <div className="flex items-center gap-5">
-            <FaFacebook size={20} className="text-white font-bold hover:text-secondary-100 transition duration-300 ease-in-out hover:scale-75" />
-            <BsYoutube size={20} className="text-white font-bold" />
-            <BsInstagram size={20} className="text-white font-bold" />
-          </div>
-          |
-          <div className="flex items-center gap-1">
-            <Phone size={20} className="text-secondary-100 font-bold" />
-            <h1 className="font-medium">sojib@1gmail.com</h1>
-          </div>
-        </div>
-      </div>
-
-      {/* Desktop Navigation */}
-      <div className="hidden md:flex justify-between items-center px-4 py-5">
-        <div>
-          <h1 className="text-2xl font-bold text-primary-100">Logo</h1>
-        </div>
-        
-        <div className="flex gap-10 items-center text-[15px] font-medium">
-            {Routes.map((route, index) => (
-                <Link href={route.path} key={index}>
-                   <h1
-          
-            className={`cursor-pointer relative group transition-all hover:text-primary-100`}
-          >
-            {route.name}
-            <span
-              className={`absolute bottom-0 left-0 h-[2px] w-0 bg-primaryown group-hover:w-full group-hover:transition-all`}
-              style={{
-                transitionDuration: '0.5s',
-               
-              }}
-            ></span>
-          </h1>
-                </Link>
+            {socials.map(({ icon: Icon, label }) => (
+              <a
+                key={label}
+                href="#"
+                aria-label={label}
+                className="grid h-7 w-7 place-items-center rounded-full bg-white/10 transition hover:bg-secondary-100"
+              >
+                <Icon size={13} />
+              </a>
             ))}
-        
+          </div>
         </div>
-
-        <button className="bg-primaryown px-14 py-3 font-medium rounded-full text-white hover:scale-90 transition-all">
-          Contact us
-        </button>
       </div>
 
-      {/* Mobile Header */}
-      <div className="flex md:hidden justify-between px-4 py-3 bg-secondary-200 text-white">
-  <div>
-    <h1 className="text-2xl font-bold text-primary-100">Logo</h1>
-  </div>
-  <button
-    className="text-white focus:outline-none"
-    onClick={() => setMobileMenuOpen(!isMobileMenuOpen)}
-  >
-    {isMobileMenuOpen ? (
-      <AlignCenterIcon
-        className="transform rotate-90"
-        size={24}/>
-    ) : (
-      <AlignCenterIcon
-        size={24}
-        
-      />
-    )}
-  </button>
-</div>
-
-
-      {/* Mobile Menu with Slide-in Animation */}
-      <div
-        className={`fixed top-0 right-0 h-full w-3/4 bg-secondary-200 pl-5 text-white z-50 transform transition-transform duration-700 ease-in-out ${
-          isMobileMenuOpen ? "translate-x-0" : "translate-x-full"
+      {/* Main nav */}
+      <nav
+        className={`border-b bg-white/90 backdrop-blur transition-shadow ${
+          scrolled ? "shadow-md" : "shadow-none"
         }`}
       >
-        <div className="flex justify-between px-4 py-3">
-          <h1 className="text-2xl font-bold text-primary-100">Logo</h1>
-          <button
-            className="text-white focus:outline-none"
-            onClick={() => setMobileMenuOpen(false)}
+        <div className="container mx-auto flex items-center justify-between px-4 py-4">
+          <Logo />
+
+          <ul className="hidden items-center gap-1 text-[15px] font-medium md:flex">
+            {routes.map((route) => (
+              <li key={route.path}>
+                <Link
+                  href={route.path}
+                  className={`rounded-full px-5 py-2 transition-colors ${
+                    isActive(route.path)
+                      ? "bg-primaryown/10 text-primaryown"
+                      : "text-secondary-200 hover:text-primaryown"
+                  }`}
+                >
+                  {route.name}
+                </Link>
+              </li>
+            ))}
+          </ul>
+
+          <Link
+            href="/contact"
+            className="hidden rounded-full bg-primaryown px-7 py-3 text-sm font-semibold text-white shadow-lg shadow-primaryown/30 transition hover:-translate-y-0.5 hover:shadow-xl md:inline-block"
           >
-            <X size={24} />
+            Book Appointment
+          </Link>
+
+          <button
+            className="rounded-lg p-2 text-secondary-200 md:hidden"
+            aria-label="Open menu"
+            onClick={() => setOpen(true)}
+          >
+            <Menu size={26} />
           </button>
         </div>
+      </nav>
 
-        <div className="flex flex-col gap-4 px-4 items-start text-[15px] font-medium">
-            {Routes.map((route, index) => (
-                <Link href={route.path} key={index}>
-                <h1 className="cursor-pointer hover:text-primary-100 transition-all">
-                    {route.name}
-                </h1>
-                </Link>
-            ))}
+      {/* Mobile drawer */}
+      <div
+        className={`fixed inset-0 z-40 bg-black/50 transition-opacity md:hidden ${
+          open ? "opacity-100" : "pointer-events-none opacity-0"
+        }`}
+        onClick={() => setOpen(false)}
+      />
+      <aside
+        className={`fixed right-0 top-0 z-50 flex h-full w-4/5 max-w-sm flex-col bg-secondary-200 p-6 text-white transition-transform duration-500 md:hidden ${
+          open ? "translate-x-0" : "translate-x-full"
+        }`}
+      >
+        <div className="mb-10 flex items-center justify-between">
+          <Logo light />
+          <button aria-label="Close menu" onClick={() => setOpen(false)}>
+            <X size={26} />
+          </button>
         </div>
-        <button className="bg-primaryown mt-4 px-6 py-2 font-medium rounded-full text-white hover:scale-90 transition-all">
-          Contact us
-        </button>
-      </div>
-
-      {/* Overlay for Mobile Menu */}
-      {isMobileMenuOpen && (
-        <div
-          className="fixed inset-0 bg-black opacity-50 z-40"
-          onClick={() => setMobileMenuOpen(false)}
-        ></div>
-      )}
-    </div>
+        <ul className="flex flex-col gap-2 text-lg font-medium">
+          {routes.map((route) => (
+            <li key={route.path}>
+              <Link
+                href={route.path}
+                className={`block rounded-lg px-4 py-3 transition ${
+                  isActive(route.path) ? "bg-primaryown" : "hover:bg-white/10"
+                }`}
+              >
+                {route.name}
+              </Link>
+            </li>
+          ))}
+        </ul>
+        <Link
+          href="/contact"
+          className="mt-auto rounded-full bg-primaryown px-6 py-3 text-center font-semibold"
+        >
+          Book Appointment
+        </Link>
+      </aside>
+    </header>
   );
 };
 
