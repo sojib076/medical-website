@@ -26,7 +26,7 @@ const Logo = ({ light = false }: { light?: boolean }) => (
       +
     </span>
     <span className={`text-2xl font-bold tracking-tight ${light ? "text-white" : "text-secondary-200"}`}>
-      Medi<span className="text-primaryown">Care</span>
+      Ever<span className="text-primaryown">well</span>
     </span>
   </Link>
 );
@@ -65,7 +65,7 @@ const Header = () => {
             <span className="h-4 w-px bg-white/20" />
             <span className="flex items-center gap-2">
               <Mail size={15} className="text-secondary-100" />
-              info@medicare.com
+              hello@everwell.health
             </span>
           </div>
           <div className="flex items-center gap-2">

@@ -22,7 +22,7 @@ const Footer = () => {
       <div className="container mx-auto grid gap-12 px-4 py-20 md:grid-cols-2 lg:grid-cols-4">
         <div>
           <h2 className="text-2xl font-bold text-white">
-            Medi<span className="text-primaryown">Care</span>
+            Ever<span className="text-primaryown">well</span>
           </h2>
           <p className="mt-4 text-sm leading-relaxed">
             Trusted by 5M+ patients. Quality care with a human touch.
@@ -86,7 +86,7 @@ const Footer = () => {
             </li>
             <li className="flex gap-3">
               <Mail size={18} className="shrink-0 text-secondary-100" />
-              info@medicare.com
+              hello@everwell.health
             </li>
             <li className="flex gap-3">
               <Phone size={18} className="shrink-0 text-secondary-100" />

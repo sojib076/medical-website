@@ -12,7 +12,7 @@ const rubik = Rubik({
 });
 
 export const metadata: Metadata = {
-  title: "MediCare | Medical & Health Care Solutions",
+  title: "Everwell | Medical & Health Care Solutions",
   description: "Compassionate, modern medical and health care solutions for you and your family.",
 };
 
