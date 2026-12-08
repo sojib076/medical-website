@@ -1,34 +1,31 @@
-import { Metadata } from "next";
-import { Rubik } from "next/font/google";
+import type { Metadata } from "next";
+import { Plus_Jakarta_Sans } from "next/font/google";
 import "./globals.css";
-import Header from "@/components/CommonParts/Header";
-import Footer from "@/components/CommonParts/Footer";
+import Header from "@/components/layout/Header";
+import Footer from "@/components/layout/Footer";
 
-// Import Rubik font
-const rubik = Rubik({
-  subsets: ["latin"], // You can include other subsets if needed
-  weight: ["400", "500", "700"], // Add the font weights you plan to use
-  variable: "--font-rubik", // Define a CSS variable for easy use
+const sans = Plus_Jakarta_Sans({
+  subsets: ["latin"],
+  weight: ["400", "500", "600", "700", "800"],
+  variable: "--font-sans",
 });
 
 export const metadata: Metadata = {
-  title: "Everwell | Medical & Health Care Solutions",
-  description: "Compassionate, modern medical and health care solutions for you and your family.",
+  title: {
+    default: "Everwell | Medical & Health Care",
+    template: "%s | Everwell",
+  },
+  description:
+    "Everwell offers compassionate, modern healthcare — from routine check-ups to specialist treatment, all under one roof.",
 };
 
-export default function RootLayout({
-  children,
-}: Readonly<{
-  children: React.ReactNode;
-}>) {
+export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
     <html lang="en">
-      <body className={`${rubik.variable} antialiased`}>
+      <body className={sans.variable}>
         <Header />
-       
-        {children}
-        
-        <Footer/>
+        <main>{children}</main>
+        <Footer />
       </body>
     </html>
   );

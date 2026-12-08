@@ -1,139 +1,54 @@
-import Contactus from "@/components/About/Contact";
-import FAQSection from "@/components/About/FAQ";
-import { DynamicBanner } from "@/components/CommonParts/DynamicBanner";
-import Services from "@/components/Home/services";
-import { Button } from "@/components/ui/button";
-import { PhoneCall } from "lucide-react";
-import { Metadata } from "next";
-import Image from "next/image";
+import type { Metadata } from "next";
+import { Eye, HeartHandshake, Target } from "lucide-react";
+import CTA from "@/components/sections/CTA";
+import Doctors from "@/components/sections/Doctors";
+import FAQ from "@/components/sections/FAQ";
+import PageHeader from "@/components/sections/PageHeader";
+import SectionHeading from "@/components/sections/SectionHeading";
+import Stats from "@/components/sections/Stats";
+import WhyUs from "@/components/sections/WhyUs";
 
-
-
-export const metadata = {
-    title: "About Us",
-    description: "About Us - Next.js Tailwind CSS",
-  };
-  
-const page = () => {
-   
-
-      
-  return (
-    <div>
-
-<DynamicBanner
-      title="About Us"
-      subText="Home"
-      highlightText="About Us"/>
-
-      {/* about the company  */}
-      <div className="grid lg:grid-cols-2 grid-cols-1   lg:gap-10 mt-0 md:mt-20 lg:mt-10 w-[90%] mx-auto items-center h-full  lg:py-0 pb-40 ">
-             
-
-                <div>
-                    <h1 className="lg:text-[150px] 
-                    text-[100px] 
-                        
-                    font-bold text-black/30 opacity-20  
-                   
-
-
-                    lg:relative 
-                    text-center
-                    lg:text-left
-                    
-                    ">
-                        About
-                    </h1>
-
-                    <div />
-                    <div className="relative lg:mt-[-90px] mt-[-50px] bg-[#ffffffcb] lg:text-left text-center ">
-                        <h1 className="text-primary font-semibold ">
-                            About Us
-                        </h1>
-                        <h1 className=" lg:text-[48px] text-3xl font-semibold  lg:leading-[58px] lg:w-[90%]  ">
-                            Read Something About US Health Care
-                        </h1>
-
-                        <Image
-                            src="https://demo.themedraft.net/wp/doctio/wp-content/uploads/2022/06/line-1.png"
-                            alt="line"
-                            width={1000}
-                            height={500}
-
-                            className="lg:w-[25%] w-[40%] lg:mt-5 mt-2 mx-auto"
-                        />
-
-                        <p className="lg:w-[80%] text-justify my-5 text-[16px] p-2 font-light"> Sed ut pers piciatis unde omnis iste natus error sit volu ptatem accus antium one dolor emque laudan tium, totam rem aperiam, eaque ipsa quae ab illo invetore off veritatis et quasi and visit our service page architecto beatae vitae dicta suntpli. Nemoe ipsam volup and tate quia voluptas sit aspernatur aut odit aut fugit, sedon quia cquuntur magni dolores eos qui ratione.</p>
-                        <p className="lg:w-[80%] text-justify my-5 text-[16px] p-2 font-light"> Sed ut pers piciatis unde omnis iste natus error sit volu ptatem accus antium one dolor emque laudan tium, totam rem aperiam, eaque ipsa quae ab illo invetore off veritatis et quasi and visit our service page architecto beatae vitae dicta suntpli. Nemoe ipsam volup and tate quia voluptas sit aspernatur aut odit aut fugit, sedon quia cquuntur magni dolores eos qui ratione.</p>
-                        <div className="flex gap-5 p-2">
-                            <Button
-
-                                className="w-[200px] rounded-full bg-primaryown hover:bg-secondary-100 lg:mt-5 mt-2"
-                            > Read More</Button>
-                            {/* call with icons */}
-                            <Button
-                                className="w-[200px] rounded-full bg-transparent  text-black  text-[20px]
-                                hover:bg-transparent hover:text-secondary-100
-                            lg:mt-5 mt-2"
-                            > <PhoneCall size={30} />
-                                +123 456 7890
-
-                            </Button>
-                        </div>
-                    </div>
-
-                </div>
-
-                <div className="relative top-5">
-                    <Image
-                        src="https://i0.wp.com/demo.themedraft.net/wp/doctio/wp-content/uploads/2022/06/caption-img-1.jpg"
-                        alt="about"
-
-                        width={1000}
-                        height={500}
-                        className=" w-[60%]
-                          z-10
-                        "
-                    />
-                    {/* only div in that  wiill have bg greena and text will be 25 year of experuce  */}
-                    <div className=" bg-secondary-100 text-white  w-fit  lg:top-[17%] top-[50%] left-[40%]  absolute z-20 ">
-                        <h1 className="  lg:w-[250px] lg:py-10 lg:pl-8 px-5 mx-auto">
-                       <span className="lg:text-7xl text-5xl font-bold">25</span> <br/> <span className="lg:text-2xl">Years Of Experience in Medical Services</span>
-                        
-                        </h1>
-                       
-
-                    </div>
-
-        
-                    <Image
-                        src="https://i0.wp.com/demo.themedraft.net/wp/doctio/wp-content/uploads/2022/06/caption-img-2.jpg "
-                        alt="about"
-
-                        width={1000}
-                        height={500}
-                        className=" w-[50%] lg:left-[30%] lg:top-[50%]   absolute top-[77%]  left-[40%]    "
-                    />
-                    </div>
-
-
-
-               
-               
-            </div>
-
-            <div className=""> 
-            <Services />
-            </div>
-
-          <FAQSection />
-          <Contactus />
-
-    </div>
-  );
+export const metadata: Metadata = {
+  title: "About Us",
+  description: "Learn about Everwell — our story, our values and the team behind your care.",
 };
 
-export default page;
+const values = [
+  { icon: Target, title: "Our mission", text: "To make excellent healthcare simple, accessible and personal for every family we serve." },
+  { icon: Eye, title: "Our vision", text: "A community where everyone has a doctor they trust and the support to live well." },
+  { icon: HeartHandshake, title: "Our promise", text: "We listen first, explain clearly and treat every patient the way we'd treat our own family." },
+];
 
-
+export default function AboutPage() {
+  return (
+    <>
+      <PageHeader
+        crumb="About"
+        title="Caring for our community since 1999"
+        text="Everwell began as a small family practice. Today we're a multi-specialty clinic — but we've never lost the personal touch."
+      />
+      <section className="section pt-4 lg:pt-8">
+        <div className="container">
+          <SectionHeading eyebrow="What drives us" title="Built on trust, focused on you" />
+          <div className="mt-14 grid gap-6 md:grid-cols-3">
+            {values.map(({ icon: Icon, title, text }) => (
+              <div key={title} className="card p-8">
+                <span className="grid h-14 w-14 place-items-center rounded-2xl bg-brand-50 text-brand-600">
+                  <Icon size={26} />
+                </span>
+                <h3 className="mt-6 text-xl font-bold">{title}</h3>
+                <p className="mt-3 leading-relaxed text-ink-soft">{text}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+      <Stats />
+      <div className="h-20 lg:h-28" />
+      <WhyUs />
+      <Doctors />
+      <FAQ />
+      <CTA />
+    </>
+  );
+}

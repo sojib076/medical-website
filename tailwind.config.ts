@@ -1,72 +1,45 @@
-const config = {
-    darkMode: ["class"],
-    content: [
-    "./src/pages/**/*.{js,ts,jsx,tsx,mdx}",
-    "./src/components/**/*.{js,ts,jsx,tsx,mdx}",
-    "./src/app/**/*.{js,ts,jsx,tsx,mdx}",
-  ],
+import type { Config } from "tailwindcss";
 
+const config: Config = {
+  content: ["./src/**/*.{js,ts,jsx,tsx,mdx}"],
   theme: {
-  	extend: {
-  		colors: {
-  			primary: {
-  				DEFAULT: 'hsl(var(--primary))',
-  				foreground: 'hsl(var(--primary-foreground))'
-
-  			},
-			  primaryown: '#E12354',
-  			secondary: {
-  				'100': '#8FB569',
-  				'200': '#223645',
-  				DEFAULT: 'hsl(var(--secondary))',
-  				foreground: 'hsl(var(--secondary-foreground))'
-  			},
-  			background: 'hsl(var(--background))',
-  			foreground: 'hsl(var(--foreground))',
-  			card: {
-  				DEFAULT: 'hsl(var(--card))',
-  				foreground: 'hsl(var(--card-foreground))'
-  			},
-  			popover: {
-  				DEFAULT: 'hsl(var(--popover))',
-  				foreground: 'hsl(var(--popover-foreground))'
-  			},
-  			muted: {
-  				DEFAULT: 'hsl(var(--muted))',
-  				foreground: 'hsl(var(--muted-foreground))'
-  			},
-  			accent: {
-  				DEFAULT: 'hsl(var(--accent))',
-  				foreground: 'hsl(var(--accent-foreground))'
-  			},
-  			destructive: {
-  				DEFAULT: 'hsl(var(--destructive))',
-  				foreground: 'hsl(var(--destructive-foreground))'
-  			},
-  			border: 'hsl(var(--border))',
-  			input: 'hsl(var(--input))',
-  			ring: 'hsl(var(--ring))',
-  			chart: {
-  				'1': 'hsl(var(--chart-1))',
-  				'2': 'hsl(var(--chart-2))',
-  				'3': 'hsl(var(--chart-3))',
-  				'4': 'hsl(var(--chart-4))',
-  				'5': 'hsl(var(--chart-5))'
-  			}
-  		},
-  		fontFamily: {
-  			custom: ["Nunito"]
-  		},
-  		borderRadius: {
-  			lg: 'var(--radius)',
-  			md: 'calc(var(--radius) - 2px)',
-  			sm: 'calc(var(--radius) - 4px)'
-  		}
-  	} ,
-		
-	  
+    container: {
+      center: true,
+      padding: { DEFAULT: "1.25rem", lg: "2rem" },
+      screens: { "2xl": "1240px" },
+    },
+    extend: {
+      colors: {
+        brand: {
+          50: "#effcf9",
+          100: "#c9f7ee",
+          200: "#94eedd",
+          300: "#57ddc8",
+          400: "#27c3ae",
+          500: "#0fa695",
+          600: "#0a8579",
+          700: "#0d6a62",
+          800: "#105550",
+          900: "#124743",
+          950: "#032b29",
+        },
+        ink: {
+          DEFAULT: "#0b1c2c",
+          soft: "#475467",
+          muted: "#667085",
+        },
+        coral: "#ff6b57",
+        surface: "#f5f8fa",
+      },
+      fontFamily: {
+        sans: ["var(--font-sans)", "system-ui", "sans-serif"],
+      },
+      boxShadow: {
+        soft: "0 10px 40px -12px rgba(11, 28, 44, 0.15)",
+      },
+    },
   },
-  
   plugins: [require("tailwindcss-animate")],
 };
+
 export default config;

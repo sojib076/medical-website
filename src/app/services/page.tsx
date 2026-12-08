@@ -1,32 +1,27 @@
-import { DynamicBanner } from "@/components/CommonParts/DynamicBanner";
-import StatsAndAppointment from "@/components/Home/Appointment";
-import Pricing from "@/components/services/Price";
-import ServicesMore from "@/components/services/ServicesMore";
-import ServicesSection from "@/components/services/ServicesSection";
+import type { Metadata } from "next";
+import CTA from "@/components/sections/CTA";
+import PageHeader from "@/components/sections/PageHeader";
+import Pricing from "@/components/sections/Pricing";
+import Process from "@/components/sections/Process";
+import ServicesGrid from "@/components/sections/ServicesGrid";
 
-
-export const metadata = {
-    title: "Services",
-    description: " Services - Next.js Tailwind CSS",
-  };
-  
-
-
-const Services = () => {
-    return (
-        <div>
-            <DynamicBanner
-                title="Services"
-                subText="Home"
-                highlightText="Services"
-            />
-            <ServicesSection />
-            <ServicesMore />
-            <StatsAndAppointment />
-            <Pricing />
-            
-        </div>
-    );
+export const metadata: Metadata = {
+  title: "Services",
+  description: "Explore Everwell's medical services, from general check-ups to specialist care.",
 };
 
-export default Services;
+export default function ServicesPage() {
+  return (
+    <>
+      <PageHeader
+        crumb="Services"
+        title="Specialist care, all in one place"
+        text="Eight departments, one connected team — so you never have to repeat your story."
+      />
+      <ServicesGrid />
+      <Pricing />
+      <Process />
+      <CTA />
+    </>
+  );
+}
